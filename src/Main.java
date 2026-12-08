@@ -1,10 +1,12 @@
 import java.util.Scanner;
 
-public class Main {
+public class Main { 
+    static Scanner scanner = new Scanner(System.in);
+    static double balance = 0;
     public static void main(String[] args) {
         //BANKING PROGRAM
-        Scanner scanner = new Scanner(System.in);
-        double balance = 0;
+        
+        
         boolean run = true;
         int choice;
 
@@ -21,10 +23,10 @@ public class Main {
                     showBalance(balance);
                     break;
                 case 2:
-                    System.out.println("Deposit asked");
+                    balance = balance + deposit();
                     break;
                 case 3:
-                    System.out.println("Withdraw asked");
+                    balance = balance - withdraw();
                     break;
                 case 4:
                     run = false;
@@ -33,16 +35,44 @@ public class Main {
                     System.out.println("Invalid choice");
             }
         }
-
-        //SHOWBALANCE() METHOD
-        
-        //DEPOSIT() AND WITHDRAW()
-        
-        //EXIT MESSAGE
+        System.out.printf("---------------%nGoodbye!");
         scanner.close();
     }
     static void showBalance(double balance){ 
         System.out.println("---------------");
         System.out.printf("Balance: £%.2f%n" , balance);
+    }
+    static double deposit(){
+        double amount;
+
+        System.out.print("Enter an amount to be desposited: ");
+        amount = scanner.nextDouble();
+
+        if(amount < 0){
+            System.out.println("Amount cant be negative");
+            return 0;
+        }
+        else {
+            return amount;
+        }
+    }
+    static double withdraw(){
+        double amount;
+        
+        System.out.print("Enter an amount to withdraw: ");
+        amount = scanner.nextDouble();
+
+        if(amount < 0){
+            System.out.println("Amount cant be negative");
+            return 0;
+        }
+        else if(amount > balance){
+            System.out.println("Cant withdraw more than balance");
+            return 0;
+        }
+        else {
+            return amount;
+        }
+
     }
 }
