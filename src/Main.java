@@ -4,7 +4,7 @@ public class Main {
     public static void main(String[] args) {
         //BANKING PROGRAM
         Scanner scanner = new Scanner(System.in);
-        double balance;
+        double balance = 0;
         boolean run = true;
         int choice;
 
@@ -18,7 +18,7 @@ public class Main {
 
             switch(choice) {
                 case 1:
-                    System.out.println("Balance Shown");
+                    showBalance(balance);
                     break;
                 case 2:
                     System.out.println("Deposit asked");
@@ -33,9 +33,16 @@ public class Main {
                     System.out.println("Invalid choice");
             }
         }
+
         //SHOWBALANCE() METHOD
+        
         //DEPOSIT() AND WITHDRAW()
+        
         //EXIT MESSAGE
         scanner.close();
+    }
+    static void showBalance(double balance){ 
+        System.out.println("---------------");
+        System.out.printf("Balance: £%.2f%n" , balance);
     }
 }
